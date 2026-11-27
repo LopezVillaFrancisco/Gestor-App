@@ -50,6 +50,15 @@ type Config struct {
 
 	Limits Limits
 	Market Market
+	AI     AI
+}
+
+// AI configura el asistente con Gemini (Google AI Studio). Sin clave, el asistente queda apagado.
+type AI struct {
+	GeminiAPIKey string
+	Model        string
+	// WebSearch activa la búsqueda en Google. No entra en el plan gratis de la API.
+	WebSearch bool
 }
 
 // Market es la configuración de los proveedores de cotizaciones. Los cupos por minuto están por
@@ -110,6 +119,11 @@ func Load(getenv func(string) string) (*Config, error) {
 			WritesPerMinute: l.int("LIMIT_WRITES_PER_MIN", 60, 1),
 			AIPerMinute:     l.int("LIMIT_AI_PER_MIN", 6, 1),
 			AIPerDay:        l.int("LIMIT_AI_PER_DAY", 100, 1),
+		},
+		AI: AI{
+			GeminiAPIKey: l.optional("GEMINI_API_KEY"),
+			Model:        l.str("GEMINI_MODEL", "gemini-3.5-flash"),
+			WebSearch:    l.optional("GEMINI_WEB_SEARCH") == "1",
 		},
 		Market: Market{
 			FinnhubAPIKey:   l.secret("FINNHUB_API_KEY", 10),

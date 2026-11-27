@@ -14,12 +14,17 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 
+	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/api"
+	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/assistant"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/config"
+	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/cron"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/database"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/ratelimit"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/server"
 	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
@@ -59,13 +64,18 @@ func run() error {
 	}
 
 	queries := store.New(pool)
+	limiter := ratelimit.New(ratelimit.NewPostgresStore(queries))
+	app := newApp(cfg, pool, queries, limiter)
+
 	handler := server.New(server.Deps{
-		Config:  cfg,
-		Logger:  logger,
-		DB:      pool,
-		Auth:    authMw,
-		Limiter: ratelimit.New(ratelimit.NewPostgresStore(queries)),
-		Rules:   server.RulesFrom(cfg.Limits),
+		Config:   cfg,
+		Logger:   logger,
+		DB:       pool,
+		Auth:     authMw,
+		Limiter:  limiter,
+		Rules:    server.RulesFrom(cfg.Limits),
+		Features: []server.Feature{app},
+		Cron:     cron.Handler(cfg.CronSecret, cron.NewDaily(cron.NewPostgresStore(queries), app, cfg.Market.ProviderCallRetention)),
 	})
 
 	srv := &http.Server{
@@ -103,6 +113,46 @@ func run() error {
 		return fmt.Errorf("apagado: %w", err)
 	}
 	return nil
+}
+
+// newApp arma los servicios de mercado, el asistente y los endpoints de la app.
+func newApp(cfg *config.Config, pool *pgxpool.Pool, queries *store.Queries, limiter *ratelimit.Limiter) *api.API {
+	m := cfg.Market
+	marketStore := market.NewPostgresStore(pool)
+
+	providers := &market.Providers{
+		Client: market.NewClient(limiter, marketStore, market.RetryPolicy{
+			MaxRetries: m.HTTPMaxRetries, BaseDelay: m.HTTPBaseDelay, MaxDelay: m.HTTPMaxDelay, Timeout: m.HTTPTimeout,
+		}),
+		FinnhubKey: m.FinnhubAPIKey, CoinGeckoKey: m.CoinGeckoAPIKey,
+		DolarAPIPerMinute: m.DolarAPIPerMinute, ArgDatosPerMinute: m.ArgDatosPerMinute,
+		Data912PerMinute: m.Data912PerMinute, FinnhubPerMinute: m.FinnhubPerMinute, CoinGeckoPerMin: m.CoinGeckoPerMin,
+	}
+	providers.DefaultURLs()
+
+	fx := market.NewFxService(providers, marketStore, marketStore, m.DolarAPITTL)
+	quotes := market.NewQuoteService(providers, marketStore, marketStore, fx, market.TTLs{
+		Data912Open: m.Data912TTLOpen, Data912Closed: m.Data912TTLClosed,
+		FinnhubOpen: m.FinnhubTTLOpen, FinnhubClosed: m.FinnhubTTLClosed,
+		CoinGecko: m.CoinGeckoTTL,
+	})
+
+	var ai *assistant.Gemini
+	if cfg.AI.GeminiAPIKey != "" {
+		ai = assistant.NewGemini(cfg.AI.GeminiAPIKey, cfg.AI.Model, cfg.AI.WebSearch, marketStore)
+	} else {
+		slog.Info("asistente deshabilitado: falta GEMINI_API_KEY")
+	}
+
+	return api.New(api.Deps{
+		Pool: pool, FX: fx, Quotes: quotes,
+		Docs:    market.NewDocsService(providers, marketStore, m.FinnhubDocsTTL),
+		Limiter: limiter, AI: ai,
+		AIRules: []ratelimit.Rule{
+			{Name: "app:ai:min", Limit: cfg.Limits.AIPerMinute, Window: time.Minute, Message: "Muchas consultas seguidas al asistente. Esperá un minuto."},
+			{Name: "app:ai:day", Limit: cfg.Limits.AIPerDay, Window: 24 * time.Hour, Message: "Llegaste al tope diario de consultas al asistente."},
+		},
+	})
 }
 
 func newAuth(ctx context.Context, cfg *config.Config) (httpx.Middleware, error) {
