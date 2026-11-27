@@ -6,7 +6,7 @@ emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en Rea
 > 🚧 En construcción. Avance por fases:
 >
 > - [x] **Fase 1:** base del backend (config, HTTP, auth con Supabase, Postgres, migraciones, rate limit)
-> - [ ] Fase 2: lógica de dominio (posiciones, rebalanceo, presupuesto, colchón, proyecciones)
+> - [x] **Fase 2:** lógica de dominio (posiciones, rebalanceo, presupuesto, colchón, proyecciones)
 > - [ ] Fase 3: proveedores de mercado y cron diario
 > - [ ] Fase 4: endpoints de cada módulo y asistente
 > - [ ] Fase 5: SPA con Vite + React
@@ -37,6 +37,12 @@ backend/
     httpx/            errores tipados, JSON, middlewares (request id, logs, CORS, seguridad)
     auth/             verificación de JWT de Supabase + usuario autorizado
     ratelimit/        límites de ventana fija persistidos en Postgres
+    money/            monedas, conversión con tipo de cambio y decimales seguros
+    calendar/         fechas sin hora y meses, con "hoy" en hora de Argentina
+    investments/      posiciones (costo promedio), valuación, cartera y rebalanceo
+    budget/           resumen mensual, promedio de gastos y reparto del ingreso
+    emergency/        objetivo y progreso del fondo de emergencia
+    projection/       interés compuesto, aportes crecientes, inflación y regla del 4 %
     database/         pool de conexiones y runner de migraciones
     server/           router y cadena de middlewares
     store/            código generado por sqlc (no editar)
