@@ -7,7 +7,7 @@ emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en Rea
 >
 > - [x] **Fase 1:** base del backend (config, HTTP, auth con Supabase, Postgres, migraciones, rate limit)
 > - [x] **Fase 2:** lógica de dominio (posiciones, rebalanceo, presupuesto, colchón, proyecciones)
-> - [ ] Fase 3: proveedores de mercado y cron diario
+> - [x] **Fase 3:** proveedores de mercado (dólar, BYMA, EE.UU., cripto) con caché, reintentos y cron diario
 > - [ ] Fase 4: endpoints de cada módulo y asistente
 > - [ ] Fase 5: SPA con Vite + React
 > - [ ] Fase 6: deploy, CI y documentación
@@ -43,6 +43,8 @@ backend/
     budget/           resumen mensual, promedio de gastos y reparto del ingreso
     emergency/        objetivo y progreso del fondo de emergencia
     projection/       interés compuesto, aportes crecientes, inflación y regla del 4 %
+    market/           cotizaciones y noticias: DolarApi, ArgentinaDatos, data912, Finnhub, CoinGecko
+    cron/             job diario (foto de la cartera y limpieza), una vez por día
     database/         pool de conexiones y runner de migraciones
     server/           router y cadena de middlewares
     store/            código generado por sqlc (no editar)

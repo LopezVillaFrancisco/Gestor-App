@@ -7,10 +7,12 @@ import (
 
 func validEnv() map[string]string {
 	return map[string]string{
-		"DATABASE_URL":  "postgres://user:pass@localhost:5432/finance",
-		"SUPABASE_URL":  "https://abc.supabase.co/",
-		"ALLOWED_EMAIL": "Yo@Example.com",
-		"CRON_SECRET":   strings.Repeat("x", 32),
+		"DATABASE_URL":      "postgres://user:pass@localhost:5432/finance",
+		"SUPABASE_URL":      "https://abc.supabase.co/",
+		"ALLOWED_EMAIL":     "Yo@Example.com",
+		"CRON_SECRET":       strings.Repeat("x", 32),
+		"FINNHUB_API_KEY":   "finnhub-test-key",
+		"COINGECKO_API_KEY": "coingecko-test-key",
 	}
 }
 

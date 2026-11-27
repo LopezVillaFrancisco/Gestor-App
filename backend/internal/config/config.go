@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // Env es el entorno de ejecución.
@@ -48,6 +49,35 @@ type Config struct {
 	DevAuthBypass bool
 
 	Limits Limits
+	Market Market
+}
+
+// Market es la configuración de los proveedores de cotizaciones. Los cupos por minuto están por
+// debajo de los planes gratis a propósito: el límite lo controla la API antes de llamar.
+type Market struct {
+	FinnhubAPIKey   string
+	CoinGeckoAPIKey string
+
+	Data912PerMinute  int
+	Data912TTLOpen    time.Duration // con el mercado abierto
+	Data912TTLClosed  time.Duration // con el mercado cerrado
+	FinnhubPerMinute  int
+	FinnhubTTLOpen    time.Duration
+	FinnhubTTLClosed  time.Duration
+	FinnhubDocsTTL    time.Duration // perfil y noticias
+	CoinGeckoPerMin   int
+	CoinGeckoTTL      time.Duration
+	DolarAPIPerMinute int
+	DolarAPITTL       time.Duration
+	ArgDatosPerMinute int
+
+	HTTPMaxRetries int
+	HTTPBaseDelay  time.Duration
+	HTTPMaxDelay   time.Duration
+	HTTPTimeout    time.Duration
+
+	// ProviderCallRetention es cuánto se guarda el registro de llamadas a proveedores.
+	ProviderCallRetention time.Duration
 }
 
 // Limits son los topes de uso por usuario. Cada uno se puede sobrescribir por variable de entorno.
@@ -80,6 +110,30 @@ func Load(getenv func(string) string) (*Config, error) {
 			WritesPerMinute: l.int("LIMIT_WRITES_PER_MIN", 60, 1),
 			AIPerMinute:     l.int("LIMIT_AI_PER_MIN", 6, 1),
 			AIPerDay:        l.int("LIMIT_AI_PER_DAY", 100, 1),
+		},
+		Market: Market{
+			FinnhubAPIKey:   l.secret("FINNHUB_API_KEY", 10),
+			CoinGeckoAPIKey: l.secret("COINGECKO_API_KEY", 10),
+
+			Data912PerMinute:  l.int("LIMIT_DATA912_PER_MIN", 10, 1),
+			Data912TTLOpen:    l.seconds("CACHE_DATA912_MARKET_SEC", 5*60, 30),
+			Data912TTLClosed:  l.seconds("CACHE_DATA912_CLOSED_SEC", 60*60, 60),
+			FinnhubPerMinute:  l.int("LIMIT_FINNHUB_PER_MIN", 30, 1),
+			FinnhubTTLOpen:    l.seconds("CACHE_FINNHUB_PRICE_MARKET_SEC", 15*60, 60),
+			FinnhubTTLClosed:  l.seconds("CACHE_FINNHUB_PRICE_CLOSED_SEC", 60*60, 60),
+			FinnhubDocsTTL:    l.seconds("CACHE_FINNHUB_DOCS_SEC", 60*60, 60),
+			CoinGeckoPerMin:   l.int("LIMIT_COINGECKO_PER_MIN", 15, 1),
+			CoinGeckoTTL:      l.seconds("CACHE_COINGECKO_SEC", 10*60, 60),
+			DolarAPIPerMinute: l.int("LIMIT_DOLARAPI_PER_MIN", 10, 1),
+			DolarAPITTL:       l.seconds("CACHE_DOLARAPI_SEC", 15*60, 60),
+			ArgDatosPerMinute: l.int("LIMIT_ARGENTINADATOS_PER_MIN", 10, 1),
+
+			HTTPMaxRetries: l.int("HTTP_MAX_RETRIES", 3, 0),
+			HTTPBaseDelay:  time.Duration(l.int("HTTP_BASE_DELAY_MS", 400, 50)) * time.Millisecond,
+			HTTPMaxDelay:   time.Duration(l.int("HTTP_MAX_DELAY_MS", 4000, 100)) * time.Millisecond,
+			HTTPTimeout:    time.Duration(l.int("HTTP_TIMEOUT_MS", 6000, 500)) * time.Millisecond,
+
+			ProviderCallRetention: time.Duration(l.int("PROVIDER_CALL_RETENTION_DAYS", 30, 1)) * 24 * time.Hour,
 		},
 	}
 
@@ -151,6 +205,10 @@ func (l *loader) int(key string, def, minimum int) int {
 		return def
 	}
 	return n
+}
+
+func (l *loader) seconds(key string, def, minimum int) time.Duration {
+	return time.Duration(l.int(key, def, minimum)) * time.Second
 }
 
 func (l *loader) url(key string, schemes ...string) string {

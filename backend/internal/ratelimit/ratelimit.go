@@ -56,6 +56,16 @@ func (l *Limiter) Allow(ctx context.Context, key string, rule Rule) error {
 	return httpx.TooManyRequests(rule.Message, retry)
 }
 
+// Try suma un hit y dice si todavía hay cupo, sin convertirlo en error HTTP. Lo usan las llamadas
+// a proveedores externos: sin cupo, no se llama y se sirve lo guardado.
+func (l *Limiter) Try(ctx context.Context, key string, limit int, window time.Duration) (bool, error) {
+	count, _, err := l.store.Hit(ctx, key, window)
+	if err != nil {
+		return false, fmt.Errorf("ratelimit %s: %w", key, err)
+	}
+	return count <= limit, nil
+}
+
 // PerUser aplica una regla para lecturas y otra para escrituras, por usuario. Va después de
 // auth.Require.
 func (l *Limiter) PerUser(reads, writes Rule) httpx.Middleware {

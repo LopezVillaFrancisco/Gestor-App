@@ -27,6 +27,8 @@ type Deps struct {
 	Limiter  *ratelimit.Limiter
 	Rules    Rules
 	Features []Feature
+	// Cron es el handler del job diario (opcional). Va fuera de /v1: se autentica con CRON_SECRET.
+	Cron http.Handler
 }
 
 // Rules son las reglas de rate limit por usuario.
@@ -61,6 +63,9 @@ func New(d Deps) http.Handler {
 	root := http.NewServeMux()
 	root.Handle("GET /healthz", httpx.HandlerFunc(healthz))
 	root.Handle("GET /readyz", httpx.HandlerFunc(readyz(d.DB)))
+	if d.Cron != nil {
+		root.Handle("POST /cron/daily", d.Cron)
+	}
 	root.Handle("/v1/", httpx.Chain(api, d.Auth, d.Limiter.PerUser(d.Rules.Reads, d.Rules.Writes)))
 	root.Handle("/", httpx.HandlerFunc(notFound))
 
