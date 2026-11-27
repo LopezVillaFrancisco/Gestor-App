@@ -9,8 +9,8 @@ emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en Rea
 > - [x] **Fase 2:** lógica de dominio (posiciones, rebalanceo, presupuesto, colchón, proyecciones)
 > - [x] **Fase 3:** proveedores de mercado (dólar, BYMA, EE.UU., cripto) con caché, reintentos y cron diario
 > - [x] **Fase 4:** API REST de cada módulo y asistente con Gemini
-> - [ ] Fase 5: SPA con Vite + React
-> - [ ] Fase 6: deploy, CI y documentación
+> - [x] **Fase 5:** SPA con Vite + React conectada a la API
+> - [ ] Fase 6: CI y documentación
 
 ## Stack
 
@@ -20,8 +20,8 @@ emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en Rea
 | Base de datos | PostgreSQL (Supabase), `pgx/v5`, `sqlc`, migraciones con `goose`           |
 | Montos        | `shopspring/decimal` ↔ `NUMERIC` (nunca `float64`)                         |
 | Auth          | Supabase Auth: la API valida el JWT con las claves públicas (JWKS)         |
-| Frontend      | Vite + React + TanStack Router + TanStack Query _(fase 5)_                 |
-| Deploy        | API en Railway (Docker), SPA en Vercel _(fase 6)_                          |
+| Frontend      | Vite + React 19 + TypeScript, TanStack Router + Query, Tailwind v4, Radix  |
+| Deploy        | API en un contenedor (`backend/Dockerfile`), SPA como sitio estático       |
 
 ## Estructura del backend
 
@@ -83,6 +83,38 @@ errores siempre tienen la forma `{"error": {"code", "message", "fields"?, "reque
 | `GET·PATCH /v1/settings`                       | Umbral de desvío, ventana del promedio, perfil y horizonte     |
 | `GET /v1/assistant/context` · `POST /v1/assistant/chat` | Contexto financiero y chat con Gemini                 |
 
+## Frontend
+
+SPA en `frontend/` que solo habla con la API de Go (nunca con la base). Supabase se usa únicamente
+para el login: el access token viaja como `Bearer` en cada request.
+
+```
+frontend/src/
+  main.tsx              arranque: providers, router y cierre de sesión global
+  router.tsx            rutas, guardas de sesión, loaders y code splitting por pantalla
+  routes/               componente de cada ruta (lee de la caché que precargó el loader)
+  lib/api.ts            cliente HTTP: token, errores tipados (ApiError) y errores por campo
+  lib/query-client.ts   caché de TanStack Query (reintenta solo ante fallas de red o 5xx)
+  features/<módulo>/
+    api.ts              queries (queryOptions) y mutaciones contra /v1/...
+    components/         pantallas y formularios
+  components/           UI compartida (shadcn/Radix), layout y estados de carga y error
+```
+
+Decisiones:
+
+- **Loaders + `ensureQueryData`:** cada ruta precarga sus datos antes de renderizar y, con
+  `defaultPreload: "intent"`, empieza a pedirlos (junto con el chunk de la pantalla) al pasar el
+  mouse por el link.
+- **Los cálculos viven en Go:** la proyección la calcula `POST /v1/projections/simulate` (con
+  debounce mientras se tipea); el navegador valida y muestra.
+- **Después de escribir se invalida toda la caché:** una operación cambia la cartera, el inicio,
+  el asistente y las proyecciones a la vez. En una app de un usuario es más simple y seguro que
+  mantener a mano qué invalida cada mutación.
+- **El estado navegable vive en la URL** (ej. `/presupuesto?mes=2026-10`).
+- **Errores de la API → formulario:** los `fields` del error de validación se muestran debajo de
+  cada campo; el resto, como toast.
+
 ## Correr en local
 
 Requisitos: Go 1.27+ y un Postgres (local o un proyecto de Supabase de desarrollo).
@@ -95,6 +127,13 @@ go run ./cmd/api              # API en http://localhost:8080
 ```
 
 ```bash
+cd frontend
+cp .env.example .env.local    # URL y anon key de Supabase
+npm install
+npm run dev                   # http://localhost:5173 (reenvía /v1 a la API)
+```
+
+```bash
 curl localhost:8080/healthz   # {"status":"ok"}
 curl localhost:8080/readyz    # {"status":"ready"} si la base responde
 ```
@@ -103,6 +142,7 @@ curl localhost:8080/readyz    # {"status":"ready"} si la base responde
 
 ```bash
 go test ./...                                                 # unitarios
+npm --prefix frontend test                                    # unitarios del frontend
 TEST_DATABASE_URL=postgres://... go test -tags integration ./...  # contra un Postgres descartable
 ```
 
