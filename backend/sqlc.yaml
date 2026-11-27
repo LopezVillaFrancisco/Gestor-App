@@ -1,0 +1,80 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema: db/migrations
+    queries: db/queries
+    gen:
+      go:
+        package: store
+        out: internal/store
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_enum_valid_method: true
+        emit_all_enum_values: true
+        emit_json_tags: true
+        json_tags_case_style: camel
+        # Las tablas viven en el schema finance: sin esto sqlc les antepone "Finance" a todos los tipos.
+        rename:
+          finance_asset_type: AssetType
+          finance_category_kind: CategoryKind
+          finance_currency: Currency
+          finance_fx_type: FxType
+          finance_market: Market
+          finance_side: Side
+          finance_allocation_rule: AllocationRule
+          finance_asset: Asset
+          finance_asset_ratio_change: AssetRatioChange
+          finance_broker: Broker
+          finance_budget_entry: BudgetEntry
+          finance_category: Category
+          finance_cron_run: CronRun
+          finance_emergency_fund: EmergencyFund
+          finance_emergency_fund_balance: EmergencyFundBalance
+          finance_fx_rate: FxRate
+          finance_market_doc: MarketDoc
+          finance_operation: Operation
+          finance_portfolio_snapshot: PortfolioSnapshot
+          finance_price_quote: PriceQuote
+          finance_projection_scenario: ProjectionScenario
+          finance_provider_call: ProviderCall
+          finance_provider_state: ProviderState
+          finance_rate_limit_bucket: RateLimitBucket
+          finance_setting: Settings
+          finance_target_allocation: TargetAllocation
+        overrides:
+          - db_type: pg_catalog.numeric
+            go_type: github.com/shopspring/decimal.Decimal
+          - db_type: pg_catalog.numeric
+            nullable: true
+            go_type: github.com/shopspring/decimal.NullDecimal
+          - db_type: uuid
+            go_type: github.com/google/uuid.UUID
+          - db_type: uuid
+            nullable: true
+            go_type: github.com/google/uuid.NullUUID
+          - db_type: pg_catalog.timestamptz
+            go_type: time.Time
+          - db_type: pg_catalog.timestamptz
+            nullable: true
+            go_type:
+              import: time
+              type: Time
+              pointer: true
+          - db_type: timestamptz
+            go_type: time.Time
+          - db_type: timestamptz
+            nullable: true
+            go_type:
+              import: time
+              type: Time
+              pointer: true
+          - db_type: date
+            go_type: time.Time
+          - db_type: date
+            nullable: true
+            go_type:
+              import: time
+              type: Time
+              pointer: true
+          - db_type: jsonb
+            go_type: encoding/json.RawMessage
