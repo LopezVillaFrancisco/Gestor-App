@@ -5,7 +5,7 @@ emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en Rea
 
 Es la reescritura de una app que hice primero en Next.js + Prisma: la misma funcionalidad, pero
 con una API en Go separada del frontend, un esquema de base nuevo y la lógica de negocio en
-paquetes puros y testeados. La hice para aprender Go en un proyecto real, de punta a punta.
+paquetes puros y testeados.
 
 Se construyó por fases, cada una en su commit:
 
