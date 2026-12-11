@@ -1,7 +1,5 @@
 # Gestor-App
 
-[![CI](https://github.com/LopezVillaFrancisco/Gestor-App/actions/workflows/ci.yml/badge.svg)](https://github.com/LopezVillaFrancisco/Gestor-App/actions/workflows/ci.yml)
-
 App personal de finanzas (inversiones en CEDEARs, acciones, ETFs y cripto; presupuesto; fondo de
 emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en React**.
 
@@ -16,7 +14,7 @@ Se construyó por fases, cada una en su commit:
 3. Proveedores de mercado (dólar, BYMA, EE.UU., cripto) con caché, reintentos y cron diario
 4. API REST de cada módulo y asistente con Gemini
 5. SPA con Vite + React conectada a la API
-6. CI con GitHub Actions y documentación
+6. Documentación
 
 ## Arquitectura
 
@@ -200,19 +198,6 @@ docker run --rm -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=fin
 TEST_DATABASE_URL="postgres://postgres:postgres@localhost:5432/finance_test?sslmode=disable" \
   go test -tags integration ./internal/database/...
 ```
-
-## CI
-
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) corre en cada push a `main` y en cada PR:
-
-| Job              | Qué verifica                                                                        |
-| ---------------- | ----------------------------------------------------------------------------------- |
-| Backend (Go)     | `gofmt`, `go mod tidy`, código de `sqlc` al día, `go vet`, tests con `-race`, build |
-| Integración      | Tests `-tags integration` contra un contenedor de Postgres 17                       |
-| Imagen Docker    | Que el `Dockerfile` compile (no se publica)                                         |
-| Frontend (React) | Prettier, ESLint, `tsc`, Vitest y build de producción                               |
-
-Dependabot propone una vez por mes las actualizaciones de Go, npm y GitHub Actions.
 
 ## Regenerar el código de la base
 
