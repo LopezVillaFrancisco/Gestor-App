@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/ratelimit"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/ratelimit"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/store"
 )
 
 func testURL(t *testing.T) string {

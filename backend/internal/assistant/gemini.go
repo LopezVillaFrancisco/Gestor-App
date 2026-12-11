@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/market"
 )
 
 // Role es quién escribió un mensaje.

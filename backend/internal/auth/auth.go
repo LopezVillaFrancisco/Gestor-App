@@ -17,7 +17,7 @@ import (
 	"github.com/MicahParks/keyfunc/v3"
 	"github.com/golang-jwt/jwt/v5"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
 )
 
 // User es el usuario autenticado de la request.

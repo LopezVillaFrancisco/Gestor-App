@@ -11,11 +11,11 @@ import (
 	"github.com/shopspring/decimal"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/assistant"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/investments"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/assistant"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/auth"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/investments"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/market"
 )
 
 // AssistantContextDTO es el contexto financiero que recibe el modelo.

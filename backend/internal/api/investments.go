@@ -11,12 +11,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/investments"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/money"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/investments"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/market"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/money"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/store"
 )
 
 // ───────────────────────── Operaciones ─────────────────────────

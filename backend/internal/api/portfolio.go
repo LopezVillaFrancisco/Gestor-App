@@ -12,13 +12,13 @@ import (
 	"github.com/shopspring/decimal"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/cron"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/investments"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/money"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/cron"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/investments"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/market"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/money"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/store"
 )
 
 // ───────────────────────── DTOs ─────────────────────────

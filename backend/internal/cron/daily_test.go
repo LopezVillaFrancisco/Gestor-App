@@ -13,7 +13,7 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
 )
 
 // memStore reproduce la regla de StartCronRun: se puede correr si nunca corrió hoy, si el intento

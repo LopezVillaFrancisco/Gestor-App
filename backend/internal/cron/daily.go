@@ -13,8 +13,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
 )
 
 // Snapshot es la foto diaria de la cartera, para el gráfico de evolución.

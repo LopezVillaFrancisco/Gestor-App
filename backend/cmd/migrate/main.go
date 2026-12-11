@@ -18,7 +18,7 @@ import (
 
 	"github.com/joho/godotenv"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/database"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/database"
 )
 
 func main() {

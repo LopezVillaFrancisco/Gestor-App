@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/auth"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/store"
 )
 
 // Store incrementa el contador de una clave en la ventana actual.

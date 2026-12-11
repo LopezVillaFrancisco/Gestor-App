@@ -1,4 +1,4 @@
-module github.com/LopezVillaFrancisco/finance-tracker-go/backend
+module github.com/LopezVillaFrancisco/Gestor-App/backend
 
 go 1.27.4
 

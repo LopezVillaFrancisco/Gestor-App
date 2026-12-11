@@ -3,7 +3,7 @@ package market
 import (
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
 )
 
 // Plaza es un mercado con horario de operación.

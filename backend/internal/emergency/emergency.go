@@ -4,7 +4,7 @@ package emergency
 import (
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/money"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/money"
 )
 
 // Status es el estado del colchón contra su objetivo.

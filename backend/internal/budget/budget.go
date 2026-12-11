@@ -7,8 +7,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/money"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/money"
 )
 
 // Kind es ingreso o gasto.

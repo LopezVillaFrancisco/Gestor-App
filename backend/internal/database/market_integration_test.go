@@ -12,10 +12,10 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/cron"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/cron"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/market"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/store"
 )
 
 // Estos tests verifican contra Postgres real las consultas que en los tests unitarios se simulan

@@ -14,7 +14,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib" // driver "pgx" para database/sql (lo usa goose)
 	"github.com/pressly/goose/v3"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/db"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/db"
 )
 
 // Open crea el pool y verifica que la base responda.

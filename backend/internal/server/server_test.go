@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/config"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/ratelimit"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/auth"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/config"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/ratelimit"
 )
 
 type fakeDB struct{ err error }

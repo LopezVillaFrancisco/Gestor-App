@@ -11,7 +11,7 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
 )
 
 func TestNumberFormat(t *testing.T) {

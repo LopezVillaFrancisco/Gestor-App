@@ -11,7 +11,7 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
 )
 
 // Providers agrupa los clientes de las APIs externas. Las URLs base se pueden reemplazar en tests

@@ -8,7 +8,7 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
 )
 
 // FxSnapshot es la cotización vigente de un tipo de dólar.

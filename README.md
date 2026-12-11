@@ -1,6 +1,6 @@
-# finance-tracker-go
+# Gestor-App
 
-[![CI](https://github.com/LopezVillaFrancisco/finance-tracker-go/actions/workflows/ci.yml/badge.svg)](https://github.com/LopezVillaFrancisco/finance-tracker-go/actions/workflows/ci.yml)
+[![CI](https://github.com/LopezVillaFrancisco/Gestor-App/actions/workflows/ci.yml/badge.svg)](https://github.com/LopezVillaFrancisco/Gestor-App/actions/workflows/ci.yml)
 
 App personal de finanzas (inversiones en CEDEARs, acciones, ETFs y cripto; presupuesto; fondo de
 emergencia; proyecciones; asistente con IA) con **backend en Go** y **SPA en React**.

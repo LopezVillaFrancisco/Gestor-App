@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/config"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/ratelimit"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/auth"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/config"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/ratelimit"
 )
 
 // Pinger es lo que necesita /readyz para saber si la base responde.

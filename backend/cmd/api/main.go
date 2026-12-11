@@ -17,17 +17,17 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/api"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/assistant"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/config"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/cron"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/database"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/market"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/ratelimit"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/server"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/store"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/api"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/assistant"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/auth"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/config"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/cron"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/database"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/market"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/ratelimit"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/server"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/store"
 )
 
 func main() {

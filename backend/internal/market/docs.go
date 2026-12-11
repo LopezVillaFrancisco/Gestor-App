@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/calendar"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/calendar"
 )
 
 // AssetDocs son el perfil y las noticias recientes de un activo.

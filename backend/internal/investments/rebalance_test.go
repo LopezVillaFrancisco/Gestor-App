@@ -5,7 +5,7 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/money"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/money"
 )
 
 var (

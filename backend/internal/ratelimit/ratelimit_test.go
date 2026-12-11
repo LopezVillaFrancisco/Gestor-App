@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/auth"
-	"github.com/LopezVillaFrancisco/finance-tracker-go/backend/internal/httpx"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/auth"
+	"github.com/LopezVillaFrancisco/Gestor-App/backend/internal/httpx"
 )
 
 // memStore es un Store en memoria con ventanas alineadas, igual que la consulta SQL.
